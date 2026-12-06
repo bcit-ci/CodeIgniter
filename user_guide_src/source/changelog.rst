@@ -7,6 +7,20 @@ Version 3.2.0
 
 Release Date: Not Released
 
+-  PHP 8.2 - 8.6 Compatibility
+
+   -  Added ``#[\AllowDynamicProperties]`` to ``CI_Controller``, ``CI_Model``, ``CI_Loader``, ``CI_DB_driver``, ``CI_Driver_Library`` and ``CI_Driver``, and declared previously undeclared properties in ``CI_Router``, ``CI_URI``, ``CI_Table`` and ``CI_Image_lib`` (PHP 8.2).
+   -  Restored the empty ``CI_Model::__construct()`` so that ``parent::__construct()`` calls in application models keep working.
+   -  Removed references to the deprecated ``E_STRICT`` constant on PHP 8+ and added ``E_DEPRECATED``, ``E_USER_DEPRECATED`` and ``E_RECOVERABLE_ERROR`` labels to the error handler (PHP 8.4).
+   -  :doc:`Session Library <libraries/sessions>` no longer changes the deprecated ``session.sid_length`` INI setting on PHP 8.4+, and its handler now implements ``SessionIdInterface::create_sid()`` (required as of PHP 8.6/9.0).
+   -  Replaced deprecated ``mysqli::ping()`` in the MySQLi driver's ``reconnect()`` on PHP 8.4+.
+   -  PDO MySQL driver now uses ``Pdo\Mysql::ATTR_*`` constants on PHP 8.4+ (``PDO::MYSQL_ATTR_*`` are deprecated as of 8.5).
+   -  :doc:`XML-RPC Library <libraries/xmlrpc>` no longer uses deprecated ``xml_set_object()`` and works with ``XMLParser`` objects (fixes a fatal error on PHP 8.0+).
+   -  Skipped no-op ``imagedestroy()``, ``finfo_close()`` and ``xml_parser_free()`` calls on PHP 8+ (deprecated as of 8.5).
+   -  Removed implicitly nullable ``array`` type hints from :doc:`Encryption Library <libraries/encryption>` methods ``encrypt()`` and ``decrypt()`` (PHP 8.4).
+   -  Fixed :doc:`Text Helper <helpers/text_helper>` function :php:func:`highlight_code()` output on PHP 8.3+.
+   -  Fixed :doc:`Language Library <libraries/language>` method ``line()`` using ``NULL`` as an array offset (PHP 8.5).
+
 -  General Changes
 
    -  Officially dropped any kind of support for anything under PHP 5.4.8.

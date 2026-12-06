@@ -87,6 +87,13 @@ class CI_Table {
 	public $template	= NULL;
 
 	/**
+	 * Temporary template used while compiling
+	 *
+	 * @var array
+	 */
+	public $temp	= NULL;
+
+	/**
 	 * Newline setting
 	 *
 	 * @var string

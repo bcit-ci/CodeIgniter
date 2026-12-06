@@ -248,7 +248,29 @@ class CI_DB_mysqli_driver extends CI_DB {
 	 */
 	public function reconnect()
 	{
-		if ($this->conn_id !== FALSE && $this->conn_id->ping() === FALSE)
+		if ($this->conn_id === FALSE)
+		{
+			return;
+		}
+
+		if (PHP_VERSION_ID < 80400)
+		{
+			$alive = $this->conn_id->ping();
+		}
+		else
+		{
+			// mysqli::ping() is deprecated as of PHP 8.4
+			try
+			{
+				$alive = ($this->conn_id->query('SELECT 1') !== FALSE);
+			}
+			catch (Exception $e)
+			{
+				$alive = FALSE;
+			}
+		}
+
+		if ($alive === FALSE)
 		{
 			$this->conn_id = FALSE;
 		}
