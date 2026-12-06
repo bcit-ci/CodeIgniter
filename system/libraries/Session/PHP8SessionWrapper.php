@@ -47,7 +47,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @author	Andrey Andreev
  * @link	https://codeigniter.com/userguide3/libraries/sessions.html
  */
-class CI_SessionWrapper implements SessionHandlerInterface, SessionUpdateTimestampHandlerInterface {
+class CI_SessionWrapper implements SessionHandlerInterface, SessionIdInterface, SessionUpdateTimestampHandlerInterface {
 
 	protected CI_Session_driver_interface $driver;
 
@@ -96,5 +96,44 @@ class CI_SessionWrapper implements SessionHandlerInterface, SessionUpdateTimesta
 	public function validateId(string $id): bool
 	{
 		return $this->driver->validateId($id);
+	}
+
+	/**
+	 * Create session ID
+	 *
+	 * Required by SessionHandlerInterface implementations as of PHP 9.0
+	 * (PHP 8.6 emits a warning when missing). Generates IDs the same way
+	 * PHP does, honoring session.sid_length and session.sid_bits_per_character,
+	 * so that they match CI_Session's ID validation pattern.
+	 *
+	 * @return	string
+	 */
+	public function create_sid(): string
+	{
+		$length = (int) ini_get('session.sid_length');
+		$length > 0 OR $length = 32;
+
+		switch ((int) ini_get('session.sid_bits_per_character'))
+		{
+			case 6:
+				$alphabet = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ,-';
+				break;
+			case 5:
+				$alphabet = '0123456789abcdefghijklmnopqrstuv';
+				break;
+			default:
+				$alphabet = '0123456789abcdef';
+		}
+
+		// Alphabet sizes are powers of 2, so masking random bytes is unbiased
+		$mask  = strlen($alphabet) - 1;
+		$bytes = random_bytes($length);
+		$sid   = '';
+		for ($i = 0; $i < $length; $i++)
+		{
+			$sid .= $alphabet[ord($bytes[$i]) & $mask];
+		}
+
+		return $sid;
 	}
 }

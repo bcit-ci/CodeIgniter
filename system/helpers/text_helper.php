@@ -344,11 +344,14 @@ if ( ! function_exists('highlight_code'))
 			array(
 				'/<span style="color: #([A-Z0-9]+)">&lt;\?php(&nbsp;| )/i',
 				'/(<span style="color: #[A-Z0-9]+">.*?)\?&gt;<\/span>\n<\/span>\n<\/code>/is',
+				// PHP 8.3+ output format: <pre><code style="..">...</code></pre>
+				'/(?:&nbsp;| )\?&gt;(<\/span>)?(<\/code><\/pre>)$/',
 				'/<span style="color: #[A-Z0-9]+"\><\/span>/i'
 			),
 			array(
 				'<span style="color: #$1">',
 				"$1</span>\n</span>\n</code>",
+				'$1$2',
 				''
 			),
 			$str

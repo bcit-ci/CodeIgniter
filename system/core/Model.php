@@ -47,7 +47,20 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  * @author		EllisLab Dev Team
  * @link		https://codeigniter.com/userguide3/libraries/config.html
  */
+#[\AllowDynamicProperties]
 class CI_Model {
+
+	/**
+	 * Class constructor
+	 *
+	 * Kept so that the very common parent::__construct() call in
+	 * application models keeps working (CI 3.1.x had a constructor).
+	 *
+	 * @return	void
+	 */
+	public function __construct() {}
+
+	// --------------------------------------------------------------------
 
 	/**
 	 * __get magic

@@ -22,10 +22,12 @@
 			"phpunit --color=always --coverage-text --configuration tests/travis/sqlite.phpunit.xml"
 		],
 		"post-install-cmd": [
-			"sed -i s/name{0}/name[0]/ vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStream.php"
+			"sed -i s/name{0}/name[0]/ vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStream.php",
+			"sed -i \"s/return spl_object_hash(\\$resource);/return (string) spl_object_id(\\$resource);/\" vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamFile.php"
 		],
 		"post-update-cmd": [
-			"sed -i s/name{0}/name[0]/ vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStream.php"
+			"sed -i s/name{0}/name[0]/ vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStream.php",
+			"sed -i \"s/return spl_object_hash(\\$resource);/return (string) spl_object_id(\\$resource);/\" vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStreamFile.php"
 		]
 	},
 	"require-dev": {
